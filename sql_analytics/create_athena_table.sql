@@ -1,0 +1,12 @@
+CREATE EXTERNAL TABLE IF NOT EXISTS aqi_data (
+  time TIMESTAMP,
+  pm2_5 DOUBLE,
+  pm10 DOUBLE,
+  nitrogen_dioxide DOUBLE
+)
+PARTITIONED BY (city STRING, year STRING, month STRING, day STRING)
+STORED AS PARQUET
+LOCATION 's3://YOUR_BUCKET_NAME/data/aqi/'
+TBLPROPERTIES ('parquet.compress'='SNAPPY');
+
+MSCK REPAIR TABLE aqi_data;
