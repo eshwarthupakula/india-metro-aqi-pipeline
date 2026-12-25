@@ -41,3 +41,14 @@ Open-Meteo Air Quality API -> Python ingestion -> CSV (raw)
 - 0 null values
 - 0 negative pollutant values
 - 0 duplicate city + time records
+## AWS Deployment
+- Parquet data uploaded to Amazon S3, partitioned by city/year/month/day
+- External table created in Amazon Athena (aqi_db.aqi)
+- Partitions loaded with MSCK REPAIR TABLE
+
+## Key Findings (23 Dec 2026)
+- Delhi avg PM2.5: 306.1 (worst, peak 412.6 at 07:00)
+- Mumbai avg PM2.5: 64.75
+- Hyderabad avg PM2.5: 53.12
+- Bengaluru avg PM2.5: 33.7 (cleanest)
+- Partition pruning cut data scanned from 1.78 KB to 0.50 KB
